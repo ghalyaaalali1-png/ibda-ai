@@ -37,7 +37,7 @@ describe("what an edit updates", () => {
 describe("edit form choices", () => {
   it("offers fixed choices where onboarding has them, free text otherwise", () => {
     expect(choicesFor("location")).toContain("Ras Al Khaimah");
-    expect(choicesFor("channel")).toEqual(["Online only", "Physical location", "Both", "Not sure yet"]);
+    expect(choicesFor("channel")).toEqual(["Online only", "Physical location", "At the customer's location", "Both", "Not sure yet"]);
     expect(choicesFor("business")).toBeNull();
     expect(choicesFor("budget")).toBeNull();
   });

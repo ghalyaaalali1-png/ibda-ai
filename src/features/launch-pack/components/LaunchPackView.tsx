@@ -231,7 +231,7 @@ export function LaunchPackView({
           </div>
         </div>
 
-        <MetricTiles plan={plan} />
+        <MetricTiles plan={plan} showPrice={false} />
 
         {/* Suppliers */}
         <DashCard

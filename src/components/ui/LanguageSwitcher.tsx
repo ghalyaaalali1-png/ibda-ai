@@ -11,12 +11,9 @@ const options: { locale: Locale; label: string; lang: string }[] = [
   { locale: "ar", label: "عربي", lang: "ar" },
 ];
 
-/**
- * EN / عربي switch. Saves the choice in a cookie and re-renders the page in
- * that language; the founder's answers and results stay as they are.
- */
-export function LanguageSwitcher({ className }: { className?: string }) {
-  const { locale, t } = useI18n();
+/** Switches the interface language: saves the cookie and re-renders the page. */
+export function useChooseLocale() {
+  const { locale } = useI18n();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 
@@ -28,6 +25,17 @@ export function LanguageSwitcher({ className }: { className?: string }) {
     document.documentElement.dir = directionOf(next);
     startTransition(() => router.refresh());
   }
+
+  return { choose, pending };
+}
+
+/**
+ * EN / عربي switch. Saves the choice in a cookie and re-renders the page in
+ * that language; the founder's answers and results stay as they are.
+ */
+export function LanguageSwitcher({ className }: { className?: string }) {
+  const { locale, t } = useI18n();
+  const { choose, pending } = useChooseLocale();
 
   return (
     <div

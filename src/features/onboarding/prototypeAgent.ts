@@ -56,8 +56,14 @@ const ONLINE_STORE = /\b(online|web|e-?)\s*(store|shop)\b|متجر\s?[إا]لك�
 const PHYSICAL =
   /\b(shop|store|storefront|outlet|caf[eé]|restaurant|salon|showroom|kiosk|branch|premises|walk-in|physical location)\b|محل|متجر|كشك|مقهى|كافيه|كوفي|مطعم|صالون|معرض|فرع/i;
 
+// A service that travels to the customer: "mobile car wash", "comes to customers' homes".
+const AT_CUSTOMER =
+  /\bmobile\s+(?:car\s+)?(?:wash|washing|detailing|salon|barber|grooming|mechanic|repair|cleaning|massage|spa)\b|\bcomes?\s+to\s+(?:the\s+)?(?:customers?|clients?|people)|\bat\s+(?:the\s+)?(?:customers?|clients?)'?s?'?\s+(?:homes?|locations?|doors?)\b|\bdoorstep\b|\bhome\s+visits?\b|متنقل|متنقلة|عند\s?العميل|زيارات\s?منزلية|[إا]لى\s?المنازل|للمنازل/i;
+
 /** The sales channel, when the idea already says it — so onboarding doesn't ask again. */
 function findChannel(idea: string) {
+  // Online booking doesn't change where a travelling service is delivered.
+  if (AT_CUSTOMER.test(idea)) return "At the customer's location";
   const online = ONLINE.test(idea);
   const physical = PHYSICAL.test(idea.replace(ONLINE_STORE, ""));
   if (online && physical) return "Both";

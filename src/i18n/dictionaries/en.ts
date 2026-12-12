@@ -773,6 +773,8 @@ export const en = {
       `KHITTA couldn't finish analysing your business, so there's no ${screen.toLowerCase()} to show yet. Your answers are saved — run the analysis again.`,
     translating: (screen: string) => `Translating your ${screen.toLowerCase()} into English…`,
     translationFailedTitle: "Your plan couldn't be translated",
+    /** Shown in the English interface when the plan was written in Arabic. */
+    readInOtherLanguage: "Read the plan in Arabic",
   },
 
   /** Messages from the API routes, shown as they are in English. */
@@ -808,7 +810,9 @@ export const en = {
       margin: "Est. gross margin",
       grossProfit: (amount: string, unit: string) => `${amount} gross profit per ${unit}`,
       breakEven: "Break-even",
-      sales: (count: number, months: number | null) => `≈${n(count)} sales${months !== null ? ` in ${months} months` : ""}`,
+      /** `months` is set when there's no break-even: the count is then the sales expected, not a target. */
+      sales: (count: number, months: number | null) =>
+        months !== null ? `≈${n(count)} sales expected in ${months} months` : `≈${n(count)} sales to break even`,
       covers: (count: number) => `${n(count)}/month covers running costs`,
       loses: "each sale loses money at this price",
     },

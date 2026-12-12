@@ -1,9 +1,9 @@
 "use client";
 
-import { AlertTriangle, ArrowLeft, Loader2, RotateCcw } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Languages, Loader2, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { LanguageSwitcher, useChooseLocale } from "@/components/ui/LanguageSwitcher";
 import { Logo } from "@/components/ui/Logo";
 import { routes } from "@/config/site";
 import { displayError } from "@/i18n";
@@ -32,7 +32,8 @@ export function AnalysisStatus({
   message?: string;
   onRetry?: () => void;
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const { choose } = useChooseLocale();
   const journey = useJourneyRoutes();
   const name = t.status.screens[screen];
   const failedTranslation = state === "translationFailed";
@@ -89,6 +90,17 @@ export function AnalysisStatus({
                   <RotateCcw className="size-4" />
                   {t.analysis.tryAgain}
                 </Link>
+              )}
+              {failedTranslation && (
+                // Only two languages: a plan that can't be translated is in the other one.
+                <button
+                  type="button"
+                  onClick={() => choose(locale === "ar" ? "en" : "ar")}
+                  className="inline-flex h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 text-sm font-medium text-white transition-colors hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400"
+                >
+                  <Languages className="size-4" />
+                  {t.status.readInOtherLanguage}
+                </button>
               )}
               <Link
                 href={routes.start}

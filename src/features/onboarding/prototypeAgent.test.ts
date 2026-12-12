@@ -37,6 +37,18 @@ describe("prototypeAgent", () => {
     expect(facts).toMatchObject({ business: "كافيه", location: "Sharjah", budget: "AED 60,000", channel: "Physical location" });
   });
 
+  it("recognises a service that travels to the customer", async () => {
+    const english = await analyze(
+      "A mobile car wash service in Abu Dhabi that comes to customers' homes, with a budget of AED 20,000",
+    );
+    expect(english.facts).toMatchObject({ channel: "At the customer's location", location: "Abu Dhabi" });
+    const arabic = await analyze("أبي أبدأ خدمة غسيل سيارات متنقلة في دبي بميزانية 20 ألف درهم");
+    expect(arabic.facts).toMatchObject({ channel: "At the customer's location" });
+    // A shop that sells mobile phones is not a travelling service.
+    const phones = await analyze("I want to open a mobile phone shop in Sharjah with a budget of AED 50,000");
+    expect(phones.facts).toMatchObject({ channel: "Physical location" });
+  });
+
   it("recognises the abaya demo in Arabic", async () => {
     const { facts, questions } = await analyze("أريد إطلاق علامة عبايات أونلاين في دبي بميزانية 30,000 درهم.");
     expect(facts).toEqual({ business: "Online abaya brand", location: "Dubai", budget: "AED 30,000" });

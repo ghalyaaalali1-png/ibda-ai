@@ -30,6 +30,6 @@ export const abayaQuestions: Question[] = [
 
 /** Fallback questions for ideas outside the demo scenario. */
 export const generalQuestions: Question[] = [
-  { id: "channel", options: ["Online only", "Physical location", "Both", "Not sure yet"], summaryLabel: "Sales channel" },
+  { id: "channel", options: ["Online only", "Physical location", "At the customer's location", "Both", "Not sure yet"], summaryLabel: "Sales channel" },
   { id: "stage", options: ["Just an idea", "Researching", "Suppliers lined up", "Ready to launch"], summaryLabel: "Stage" },
 ];

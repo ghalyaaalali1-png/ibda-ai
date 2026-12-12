@@ -1,13 +1,24 @@
 "use client";
 
 import { useI18n } from "@/i18n/I18nProvider";
+import { cn } from "@/lib/cn";
 import { percent } from "../format";
 import type { BusinessPlan } from "../types";
 import { Caption } from "./DashCard";
 
-function Tile({ label, value, children }: { label: string; value: string; children: React.ReactNode }) {
+function Tile({
+  label,
+  value,
+  className,
+  children,
+}: {
+  label: string;
+  value: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="glass flex flex-col rounded-3xl p-5">
+    <div className={cn("glass flex flex-col rounded-3xl p-5", className)}>
       <Caption>{label}</Caption>
       <p className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-[1.65rem]">{value}</p>
       <div className="mt-auto pt-4">{children}</div>
@@ -15,7 +26,8 @@ function Tile({ label, value, children }: { label: string; value: string; childr
   );
 }
 
-export function MetricTiles({ plan }: { plan: BusinessPlan }) {
+/** `showPrice` is off where the page already shows the recommended price (the Launch Pack). */
+export function MetricTiles({ plan, showPrice = true }: { plan: BusinessPlan; showPrice?: boolean }) {
   const { t } = useI18n();
   const { aed, aedRange } = t.fmt;
   const tiles = t.plan.tiles;
@@ -30,7 +42,7 @@ export function MetricTiles({ plan }: { plan: BusinessPlan }) {
     breakEven.salesToCoverRunningCosts === null ? tiles.loses : tiles.covers(breakEven.salesToCoverRunningCosts);
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className={cn("grid gap-4 sm:grid-cols-2", showPrice ? "xl:grid-cols-4" : "lg:grid-cols-3")}>
       <Tile label={tiles.budget} value={aed(plan.budget.total)}>
         <div className="flex h-1.5 gap-0.5 overflow-hidden rounded-full" aria-hidden>
           <span className="rounded-s-full bg-gradient-to-r from-brand-500 to-electric-400 rtl:bg-gradient-to-l" style={{ width: `${percent(allocated, plan.budget.total)}%` }} />
@@ -42,9 +54,11 @@ export function MetricTiles({ plan }: { plan: BusinessPlan }) {
         {plan.budget.basis && <p className="mt-1 text-xs text-mist/55">{plan.budget.basis}</p>}
       </Tile>
 
-      <Tile label={tiles.price} value={aedRange(pricing.min, pricing.max)}>
-        <p className="text-xs text-mist/50">{tiles.heroPrice(aed(pricing.hero), unit.singular)}</p>
-      </Tile>
+      {showPrice && (
+        <Tile label={tiles.price} value={aedRange(pricing.min, pricing.max)}>
+          <p className="text-xs text-mist/50">{tiles.heroPrice(aed(pricing.hero), unit.singular)}</p>
+        </Tile>
+      )}
 
       <Tile label={tiles.margin} value={`${margin}%`}>
         <div className="h-1.5 overflow-hidden rounded-full bg-white/10" aria-hidden>
@@ -57,6 +71,8 @@ export function MetricTiles({ plan }: { plan: BusinessPlan }) {
 
       <Tile
         label={tiles.breakEven}
+        // Three tiles: the last one fills the second row on two columns.
+        className={showPrice ? undefined : "sm:col-span-2 lg:col-span-1"}
         value={breakEven.month === null ? t.plan.beyondMonth(horizon) : t.plan.month(breakEven.month)}
       >
         <p className="text-xs text-mist/50">

@@ -517,6 +517,7 @@ export const ar: Dictionary = {
       // Sales channel
       "Online only": "أونلاين فقط",
       "Physical location": "موقع فعلي",
+      "At the customer's location": "عند العميل (خدمة متنقلة)",
       Both: "الاثنان معاً",
       "Not sure yet": "لم أقرر بعد",
       // Stage
@@ -791,6 +792,7 @@ export const ar: Dictionary = {
       `لم تتمكن خِطّة من إكمال تحليل مشروعك، لذلك لا يمكن عرض صفحة «${screen}» بعد. إجاباتك محفوظة، شغّل التحليل مرة أخرى.`,
     translating: (screen: string) => `جارٍ ترجمة صفحة «${screen}» إلى العربية…`,
     translationFailedTitle: "تعذّرت ترجمة خطتك",
+    readInOtherLanguage: "اقرأ الخطة بالإنجليزية",
   },
 
   errors: {
@@ -855,7 +857,9 @@ export const ar: Dictionary = {
       grossProfit: (amount: string, unit: string) => `${amount} ربح إجمالي لكل ${unit}`,
       breakEven: "نقطة التعادل",
       sales: (count: number, months: number | null) =>
-        `≈${ltr(n(count))} عملية بيع${months !== null ? ` خلال ${months} أشهر` : ""}`,
+        months !== null
+          ? `≈${ltr(n(count))} عملية بيع متوقعة خلال ${months} أشهر`
+          : `≈${ltr(n(count))} عملية بيع حتى نقطة التعادل`,
       covers: (count: number) => `${ltr(n(count))} عملية بيع شهرياً تغطي المصاريف التشغيلية`,
       loses: "كل عملية بيع خاسرة بهذا السعر",
     },

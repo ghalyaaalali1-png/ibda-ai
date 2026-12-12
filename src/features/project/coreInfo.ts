@@ -18,7 +18,7 @@ export const emirateCodes = [
   "fujairah",
   "umm_al_quwain",
 ] as const;
-export const salesChannels = ["online", "physical", "both", "unsure"] as const;
+export const salesChannels = ["online", "physical", "at_customer", "both", "unsure"] as const;
 export const launchStages = ["idea", "researching", "suppliers_ready", "ready_to_launch"] as const;
 
 export type EmirateCode = (typeof emirateCodes)[number];
@@ -67,6 +67,7 @@ const emirateCode: Record<Emirate, EmirateCode> = {
 const channelCode: Record<string, SalesChannel> = {
   "online only": "online",
   "physical location": "physical",
+  "at the customer's location": "at_customer",
   both: "both",
   "not sure yet": "unsure",
 };
