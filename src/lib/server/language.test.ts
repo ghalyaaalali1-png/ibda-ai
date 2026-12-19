@@ -14,6 +14,12 @@ describe("output language", () => {
     expect(prompt).toContain("Keep enum values, codes and ids exactly");
   });
 
+  it("writes Arabic amounts in dirhams, the way the app shows them", () => {
+    expect(inLanguage("You are KHITTA.", "ar")).toContain('"15,000 درهم"');
+    expect(translationSystemPrompt("ar")).toContain('"AED 15,000" becomes "15,000 درهم"');
+    expect(translationSystemPrompt("en")).toContain('"15,000 درهم" becomes "AED 15,000"');
+  });
+
   it("names the target language for translations", () => {
     expect(translationSystemPrompt("ar")).toContain("into Arabic");
     expect(translationSystemPrompt("en")).toContain("into English");
