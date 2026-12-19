@@ -76,8 +76,10 @@ const ABAYA = /\babayas?\b|عباي/i;
 const ONLINE_WORD = /\bonline\b|[أا]ونلاين/i;
 
 // "I want to open a kiosk in…" / "أبي أفتح كشك في…": the business is what follows the verb.
+// The verb must open the idea or follow "to", "I" or "we", so "a service run from home"
+// isn't read as "run from home".
 const ENGLISH_BUSINESS =
-  /\b(?:launch|start|open|build|create|run)\s+(?:an?\s+|my\s+own\s+|my\s+)?(.+?)(?=\s+(?:in|with|for|using)\b|[.,!?]|$)/i;
+  /(?:^|\bto\s+|\b(?:I|we)(?:\s+will|'ll|\s+am|'m|\s+are|'re)?\s+)(?:launch(?:ing)?|start(?:ing)?|open(?:ing)?|build(?:ing)?|creat(?:e|ing)|run(?:ning)?)\s+(?:an?\s+|my\s+own\s+|my\s+|our\s+own\s+|our\s+)?(.+?)(?=\s+(?:in|with|for|using)\b|[.,!?]|$)/i;
 const ARABIC_BUSINESS =
   /(?:[أا]فتح|فتح|افتتاح|[أا]طلق|[إا]طلاق|[أا]بد[أا]|بدء|[أا]نشئ|[إا]نشاء|[أا]ؤسس|تأسيس)\s+(.+?)(?=\s+(?:في|بميزانية|برأس|مع|من خلال|عن طريق)\s|[.،,!؟]|$)/;
 // "A home bakery in Dubai, …" / "مخبز منزلي في دبي، …": the business is the opening words.
@@ -88,10 +90,14 @@ function findBusiness(idea: string) {
   if (ABAYA.test(idea)) {
     return ONLINE_WORD.test(idea) ? "Online abaya brand" : "Abaya brand";
   }
+  const trimmed = idea.trim();
+  // "A tutoring centre where I run classes…" names the business first: keep the opening words.
+  const opensWithBusiness = /^(?:an?|my|our)\s/i.test(trimmed);
   const phrase = (
+    (opensWithBusiness ? trimmed.match(OPENING_BUSINESS)?.[1] : undefined) ??
     idea.match(ENGLISH_BUSINESS)?.[1] ??
     idea.match(ARABIC_BUSINESS)?.[1] ??
-    idea.trim().match(OPENING_BUSINESS)?.[1]
+    trimmed.match(OPENING_BUSINESS)?.[1]
   )?.trim();
   const text = phrase || idea.trim();
   const short = text.length > 48 ? `${text.slice(0, 45).trimEnd()}…` : text;

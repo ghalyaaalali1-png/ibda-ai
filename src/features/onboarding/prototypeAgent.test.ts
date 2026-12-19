@@ -37,6 +37,19 @@ describe("prototypeAgent", () => {
     expect(facts).toMatchObject({ business: "كافيه", location: "Sharjah", budget: "AED 60,000", channel: "Physical location" });
   });
 
+  it("only reads a verb as the start of the business when it opens the idea", async () => {
+    const cases: [string, string][] = [
+      ["An online bookkeeping service for small businesses, run from home in Dubai, budget AED 10,000", "Online bookkeeping service"],
+      ["I'm starting a candle brand in Ajman with AED 8,000", "Candle brand"],
+      ["We will launch a food truck in Al Ain with a budget of AED 90,000", "Food truck"],
+      ["Open a barber shop in Fujairah, AED 40,000", "Barber shop"],
+      ["A tutoring centre where I run classes for kids in Sharjah, AED 30,000", "Tutoring centre where I run classes"],
+    ];
+    for (const [idea, business] of cases) {
+      expect((await analyze(idea)).facts.business, idea).toBe(business);
+    }
+  });
+
   it("recognises a service that travels to the customer", async () => {
     const english = await analyze(
       "A mobile car wash service in Abu Dhabi that comes to customers' homes, with a budget of AED 20,000",

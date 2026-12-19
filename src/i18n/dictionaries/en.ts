@@ -615,7 +615,8 @@ export const en = {
     logPending: "Finalising your assessment with Claude",
     initialAssessment: "Initial assessment",
     activityTitle: "Agent activity",
-    activityCounts: (steps: number, types: number) => `${steps} steps · ${types} action types`,
+    activityCounts: (steps: number, types: number) =>
+      `${steps} ${steps === 1 ? "step" : "steps"} · ${types} ${types === 1 ? "action type" : "action types"}`,
     activityLog: "Agent activity log",
     allComplete: "All stages complete — launch plan assembled.",
     footerLive: "Analysis by Claude — figures are estimates",

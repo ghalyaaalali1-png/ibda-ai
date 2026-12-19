@@ -637,7 +637,12 @@ export const ar: Dictionary = {
     logPending: "أضع اللمسات الأخيرة على تقييمك مع Claude",
     initialAssessment: "التقييم الأولي",
     activityTitle: "نشاط الوكيل",
-    activityCounts: (steps: number, types: number) => `${steps} خطوة · ${types} أنواع من الإجراءات`,
+    // Arabic counting: 1 and 2 have their own forms; 3–10 take the plural; 11+ the singular.
+    activityCounts: (steps: number, types: number) => {
+      const counted = (n: number, one: string, two: string, few: string, many: string) =>
+        n === 1 ? one : n === 2 ? two : `${n} ${n <= 10 ? few : many}`;
+      return `${counted(steps, "خطوة واحدة", "خطوتان", "خطوات", "خطوة")} · ${counted(types, "نوع واحد من الإجراءات", "نوعان من الإجراءات", "أنواع من الإجراءات", "نوعاً من الإجراءات")}`;
+    },
     activityLog: "سجل نشاط الوكيل",
     allComplete: "اكتملت كل المراحل، وخطة الإطلاق جاهزة.",
     footerLive: "تحليل من Claude — الأرقام تقديرية",

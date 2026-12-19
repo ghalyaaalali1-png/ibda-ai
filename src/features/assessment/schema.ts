@@ -142,7 +142,11 @@ export const planNarrativeSchema = z.object({
     .describe("3-4 risks specific to this business, highest first"),
   nextActions: z
     .array(z.object({ title: z.string().describe("Imperative, max ~8 words"), detail: z.string(), timing: z.string().describe('e.g. "Week 1–2"') }))
-    .describe("5-6 ordered actions to reach launch; the first is the most urgent"),
+    // At least one item is enforced by the API; an idea that isn't feasible yet once returned none.
+    .min(1)
+    .describe(
+      "5-6 ordered actions to reach launch; the first is the most urgent. If the idea isn't feasible as described (for example, the budget is too small), list the actions that would make it workable, such as raising the budget, starting smaller or testing demand first",
+    ),
   launchPathLabel: z.string().describe('e.g. "8-week launch path"'),
   suppliers: z.object({
     description: z.string().describe("One sentence on what to source"),
