@@ -54,7 +54,10 @@ export const isProjectId = (id: string) => UUID.test(id);
 
 /** One saved version of a project's answers, with what changed from the version before. */
 export type HistoryEntry = {
+  /** The stored version number, which restore looks up. */
   version: number;
+  /** The number shown: its place among listed versions, so a failed edit leaves no gap. */
+  number: number;
   createdAt: string;
   current: boolean;
   /** Answers that changed (by field id; "idea" for the idea itself). Empty for the first version. */

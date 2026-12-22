@@ -79,7 +79,7 @@ const ONLINE_WORD = /\bonline\b|[أا]ونلاين/i;
 // The verb must open the idea or follow "to", "I" or "we", so "a service run from home"
 // isn't read as "run from home".
 const ENGLISH_BUSINESS =
-  /(?:^|\bto\s+|\b(?:I|we)(?:\s+will|'ll|\s+am|'m|\s+are|'re)?\s+)(?:launch(?:ing)?|start(?:ing)?|open(?:ing)?|build(?:ing)?|creat(?:e|ing)|run(?:ning)?)\s+(?:an?\s+|my\s+own\s+|my\s+|our\s+own\s+|our\s+)?(.+?)(?=\s+(?:in|with|for|using)\b|[.,!?]|$)/i;
+  /(?:^|\bto\s+|\b(?:I|we)(?:\s+will|'ll|\s+am|'m|\s+are|'re)?\s+)(?:launch(?:ing)?|start(?:ing)?|open(?:ing)?|build(?:ing)?|creat(?:e|ing)|run(?:ning)?)\s+(?:an?\s+|my\s+own\s+|my\s+|our\s+own\s+|our\s+)?(.+?)(?=\s+(?:in|with|for|using|selling|based)\b|[.,!?]|$)/i;
 const ARABIC_BUSINESS =
   /(?:[أا]فتح|فتح|افتتاح|[أا]طلق|[إا]طلاق|[أا]بد[أا]|بدء|[أا]نشئ|[إا]نشاء|[أا]ؤسس|تأسيس)\s+(.+?)(?=\s+(?:في|بميزانية|برأس|مع|من خلال|عن طريق)\s|[.،,!؟]|$)/;
 // "A home bakery in Dubai, …" / "مخبز منزلي في دبي، …": the business is the opening words.

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LaunchProfile } from "@/features/launch-profile/profile";
+import { locationQuestion } from "@/features/onboarding/questions";
 import { budgetValue, choicesFor, editImpact } from "./editing";
 
 const answers: LaunchProfile = [
@@ -37,6 +38,10 @@ describe("what an edit updates", () => {
 describe("edit form choices", () => {
   it("offers fixed choices where onboarding has them, free text otherwise", () => {
     expect(choicesFor("location")).toContain("Ras Al Khaimah");
+    // Onboarding and the edit page list the same seven emirates, with no vague "Another emirate".
+    expect(choicesFor("location")).toEqual(locationQuestion.options);
+    expect(locationQuestion.options).toHaveLength(7);
+    expect(locationQuestion.options).not.toContain("Another emirate");
     expect(choicesFor("channel")).toEqual(["Online only", "Physical location", "At the customer's location", "Both", "Not sure yet"]);
     expect(choicesFor("business")).toBeNull();
     expect(choicesFor("budget")).toBeNull();

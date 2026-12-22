@@ -816,6 +816,7 @@ export const en = {
         months !== null ? `≈${n(count)} sales expected in ${months} months` : `≈${n(count)} sales to break even`,
       covers: (count: number) => `${n(count)}/month covers running costs`,
       loses: "each sale loses money at this price",
+      noGo: "Only if the idea could launch as described. The assessment says it can't yet.",
     },
     month: (m: number) => `Month ${m}`,
     beyondMonth: (m: number) => `Beyond month ${m}`,

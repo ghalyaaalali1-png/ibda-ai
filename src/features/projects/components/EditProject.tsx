@@ -214,7 +214,7 @@ export function EditProject({ history }: { history: HistoryEntry[] }) {
             {history.map((entry) => (
               <li key={entry.version} className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-medium text-white">{copy.history.version(entry.version)}</span>
+                  <span className="text-sm font-medium text-white">{copy.history.version(entry.number)}</span>
                   {entry.current ? (
                     <span className="rounded-full bg-brand-500/20 px-2 py-0.5 text-[11px] text-brand-300">
                       {copy.history.current}
@@ -235,7 +235,7 @@ export function EditProject({ history }: { history: HistoryEntry[] }) {
                 </div>
                 {confirming === entry.version && (
                   <div className="mt-2 rounded-xl border border-brand-400/25 bg-brand-500/10 p-3 text-xs text-mist/80">
-                    <p>{copy.history.restoreConfirm(entry.version)}</p>
+                    <p>{copy.history.restoreConfirm(entry.number)}</p>
                     <div className="mt-2 flex justify-end gap-2">
                       <button type="button" onClick={() => setConfirming(null)} disabled={saving} className="px-2 py-1 text-mist/60 hover:text-white">
                         {copy.cancel}

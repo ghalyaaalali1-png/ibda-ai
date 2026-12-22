@@ -78,6 +78,8 @@ export function MetricTiles({ plan, showPrice = true }: { plan: BusinessPlan; sh
         <p className="text-xs text-mist/50">
           {tiles.sales(breakEven.totalSales, breakEven.month === null ? horizon : null)} · {coverText}
         </p>
+        {/* A NO-GO plan's figures assume it launches anyway, so the break-even mustn't read as a promise. */}
+        {plan.decision.verdict === "NO-GO" && <p className="mt-2 text-xs text-amber-300/80">{tiles.noGo}</p>}
       </Tile>
     </div>
   );

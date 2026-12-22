@@ -192,7 +192,7 @@ export async function projectHistory(id: string): Promise<HistoryEntry[]> {
           if (old !== field.value) changes.push({ id: field.id, label: field.label, from: old ?? "", to: field.value });
         }
       }
-      return { version: v.version, createdAt: v.created_at, current: v.id === loaded.core.id, changes };
+      return { version: v.version, number: i + 1, createdAt: v.created_at, current: v.id === loaded.core.id, changes };
     })
     .reverse();
 }

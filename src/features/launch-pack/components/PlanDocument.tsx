@@ -201,7 +201,14 @@ export function PlanDocument({ shared = false }: { shared?: boolean } = {}) {
               [t.plan.tiles.margin, `${margin}%`],
               [p.contribution, t.fmt.aed(contribution)],
               [t.plan.breakEven.runningCosts, t.fmt.aed(plan.breakEven.monthlyRunningCosts)],
-              [t.plan.tiles.breakEven, plan.breakEven.month === null ? t.plan.beyondMonth(6) : t.plan.month(plan.breakEven.month)],
+              [
+                t.plan.tiles.breakEven,
+                <span key="b">
+                  {plan.breakEven.month === null ? t.plan.beyondMonth(6) : t.plan.month(plan.breakEven.month)}
+                  {/* As on the plan page: a NO-GO plan's break-even assumes it launches anyway. */}
+                  {plan.decision.verdict === "NO-GO" && <span className="block text-[12px] text-neutral-500">{t.plan.tiles.noGo}</span>}
+                </span>,
+              ],
             ]}
           />
         </Section>

@@ -507,6 +507,7 @@ export const ar: Dictionary = {
       "Ras Al Khaimah": "رأس الخيمة",
       Fujairah: "الفجيرة",
       "Umm Al Quwain": "أم القيوين",
+      // Older projects saved before every emirate was listed.
       "Another emirate": "إمارة أخرى",
       "the UAE": "الإمارات",
       // Budget ranges
@@ -867,6 +868,7 @@ export const ar: Dictionary = {
           : `≈${ltr(n(count))} عملية بيع حتى نقطة التعادل`,
       covers: (count: number) => `${ltr(n(count))} عملية بيع شهرياً تغطي المصاريف التشغيلية`,
       loses: "كل عملية بيع خاسرة بهذا السعر",
+      noGo: "هذا فقط إن أمكن إطلاق الفكرة كما وُصفت، والتقييم يرى أن ذلك غير ممكن حالياً.",
     },
     month: (m: number) => `الشهر ${m}`,
     beyondMonth: (m: number) => `بعد الشهر ${m}`,

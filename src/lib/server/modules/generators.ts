@@ -37,14 +37,18 @@ export type GenerationContext = AssessmentRequest & { founderInput: string; supp
 
 type Generator<K extends ModuleKey> = (ctx: GenerationContext, upstream: Partial<ModuleOutputs>) => Promise<ModuleOutputs[K]>;
 
-/** The founder's idea and answers as one block of the user message. */
+/**
+ * The founder's idea and answers as one block of the user message. The answers
+ * win where they differ: editing the budget changes the answer, while the idea
+ * text keeps the figure first typed.
+ */
 export function founderInputFor({ idea, profile }: AssessmentRequest) {
   const answers = profile.map((f) => `- ${f.label}: ${f.value} (USER_PROVIDED)`).join("\n");
   return `<founder_input>
 Idea in their own words:
 ${idea}
 
-Onboarding answers:
+Onboarding answers (the founder's latest choices; where they differ from the idea text, for example a different budget or location, use the answers):
 ${answers}
 </founder_input>`;
 }

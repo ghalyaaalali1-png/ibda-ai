@@ -41,6 +41,8 @@ describe("prototypeAgent", () => {
     const cases: [string, string][] = [
       ["An online bookkeeping service for small businesses, run from home in Dubai, budget AED 10,000", "Online bookkeeping service"],
       ["I'm starting a candle brand in Ajman with AED 8,000", "Candle brand"],
+      ["I want to start a small gift wrapping service selling online", "Small gift wrapping service"],
+      ["We'll open a tailoring shop based in Al Ain", "Tailoring shop"],
       ["We will launch a food truck in Al Ain with a budget of AED 90,000", "Food truck"],
       ["Open a barber shop in Fujairah, AED 40,000", "Barber shop"],
       ["A tutoring centre where I run classes for kids in Sharjah, AED 30,000", "Tutoring centre where I run classes"],

@@ -5,7 +5,8 @@ import type { Question } from "./types";
 
 export const locationQuestion: Question = {
   id: "location",
-  options: ["Dubai", "Abu Dhabi", "Sharjah", "Another emirate"],
+  // All seven, so the plan always knows which emirate's licensing rules apply.
+  options: ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain"],
   summaryLabel: "Location",
 };
 

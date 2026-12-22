@@ -1,5 +1,5 @@
 import type { LaunchProfile } from "@/features/launch-profile/profile";
-import { budgetQuestion, abayaQuestions, generalQuestions, locationQuestion } from "@/features/onboarding/questions";
+import { abayaQuestions, generalQuestions, locationQuestion } from "@/features/onboarding/questions";
 import { affectedModules } from "@/features/plan-modules/dependencies";
 import type { ModuleKey } from "@/features/plan-modules/types";
 import { changedFields, coreInfoFromProfile } from "@/features/project/coreInfo";
@@ -27,13 +27,10 @@ export function editImpact(before: { idea: string; answers: LaunchProfile }, aft
   return { changed, update, keep: planSections.filter((s) => !update.includes(s)) };
 }
 
-const EMIRATES = ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain"];
-
 /** The choices for an answer that has a fixed list (stored as these English values); null for free text. */
 export function choicesFor(id: string): string[] | null {
-  if (id === "location") return EMIRATES;
   if (id === "budget") return null;
-  const question = [locationQuestion, budgetQuestion, ...abayaQuestions, ...generalQuestions].find((q) => q.id === id);
+  const question = [locationQuestion, ...abayaQuestions, ...generalQuestions].find((q) => q.id === id);
   return question ? question.options : null;
 }
 
