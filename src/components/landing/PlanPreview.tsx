@@ -20,7 +20,7 @@ export async function PlanPreview() {
     { label: t.plan.tiles.budget, value: t.fmt.aed(plan.budget.total) },
     { label: t.plan.tiles.price, value: t.fmt.aedRange(plan.pricing.min, plan.pricing.max) },
     { label: t.plan.tiles.margin, value: `${margin}%` },
-    { label: t.plan.tiles.breakEven, value: plan.breakEven.month === null ? t.plan.beyondMonth(6) : t.plan.month(plan.breakEven.month) },
+    { label: t.plan.tiles.breakEven, value: plan.breakEven.month === null ? t.plan.beyondMonth(plan.breakEven.cashflow.at(-1)?.month ?? 6) : t.plan.month(plan.breakEven.month) },
   ];
 
   return (

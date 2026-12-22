@@ -10,7 +10,7 @@ import { parseAedRange } from "@/features/project/coreInfo";
 import { displayError, displayLabel, displayValue } from "@/i18n";
 import { useI18n } from "@/i18n/I18nProvider";
 import { cn } from "@/lib/cn";
-import { budgetValue, choicesFor, editImpact } from "../editing";
+import { budgetValue, choicesFor, editImpact, syncIdea } from "../editing";
 import { updatedOn } from "../format";
 import { useJourneyRoutes, useProject } from "../ProjectProvider";
 import type { HistoryEntry } from "../types";
@@ -30,8 +30,10 @@ export function EditProject({ history }: { history: HistoryEntry[] }) {
   const router = useRouter();
   const copy = t.edit;
 
-  const [idea, setIdea] = useState(project.idea);
   const [answers, setAnswers] = useState(project.answers);
+  // The idea follows edits to the budget and emirate it mentions, until the founder edits it themselves.
+  const [typedIdea, setTypedIdea] = useState<string | null>(null);
+  const idea = typedIdea ?? syncIdea(project.idea, project.answers, answers);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -98,7 +100,7 @@ export function EditProject({ history }: { history: HistoryEntry[] }) {
               {copy.idea}
               <textarea
                 value={idea}
-                onChange={(e) => setIdea(e.target.value)}
+                onChange={(e) => setTypedIdea(e.target.value)}
                 rows={3}
                 maxLength={600}
                 dir="auto"

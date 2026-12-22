@@ -5,6 +5,7 @@ import { affectedModules } from "@/features/plan-modules/dependencies";
 import { moduleDefinitions } from "@/features/plan-modules/registry";
 import type { ModuleKey, ModuleOutputs } from "@/features/plan-modules/types";
 import { changedFields, coreInfoFromProfile, coreInfoSchema } from "@/features/project/coreInfo";
+import { ideaToCompare } from "@/features/projects/editing";
 import { latestRevisions, loadProject } from "@/features/projects/server";
 import type { SuppliersOutput } from "@/features/suppliers/items";
 import { getLocale } from "@/i18n/server";
@@ -56,7 +57,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     .single<{ version: number; core_info: unknown }>();
   const previous = coreInfoSchema.safeParse(current?.core_info);
   const next = coreInfoFromProfile(idea, profile);
-  const changed = previous.success ? changedFields(previous.data, next) : (Object.keys(next) as (keyof typeof next)[]);
+  // An idea that only follows the edited budget or emirate isn't a change of its own.
+  const compared = coreInfoFromProfile(ideaToCompare(core, { idea, answers: profile }), profile);
+  const changed = previous.success ? changedFields(previous.data, compared) : (Object.keys(next) as (keyof typeof next)[]);
   if (changed.length === 0) return NextResponse.json({ status: "unchanged" });
 
   if (!(await withinGenerationLimit(supabase))) return fail(LIMIT_MESSAGE, 429);
